@@ -1,0 +1,1114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SmartCampus - SINCET</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #eef3ff;
+    color: #172554;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+}
+
+/* APP */
+.app {
+    max-width: 430px;
+    min-height: 100vh;
+    margin: auto;
+    background: #f8faff;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* SPLASH */
+#splash {
+    min-height: 100vh;
+    background: linear-gradient(145deg, #2563eb, #4f46e5);
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.logo {
+    width: 90px;
+    height: 90px;
+    background: white;
+    color: #2563eb;
+    border-radius: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 38px;
+    font-weight: bold;
+    margin: auto auto 20px;
+}
+
+.splash-content h1 {
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.splash-content p {
+    font-size: 14px;
+    opacity: .9;
+}
+
+.start-btn {
+    margin-top: 30px;
+    padding: 13px 35px;
+    border-radius: 30px;
+    background: white;
+    color: #2563eb;
+    font-weight: bold;
+}
+
+/* LOGIN */
+#login {
+    min-height: 100vh;
+    padding: 50px 25px;
+    display: none;
+    align-items: center;
+    justify-content: center;
+}
+
+.login-box {
+    width: 100%;
+}
+
+.login-box h1 {
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.login-box p {
+    color: #64748b;
+    margin-bottom: 30px;
+}
+
+.input {
+    width: 100%;
+    padding: 15px;
+    margin-bottom: 15px;
+    border: 1px solid #dbe4f0;
+    border-radius: 12px;
+    outline: none;
+}
+
+.login-btn {
+    width: 100%;
+    padding: 15px;
+    background: #2563eb;
+    color: white;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.forgot {
+    text-align: right;
+    color: #2563eb;
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+/* MAIN APP */
+#mainApp {
+    display: none;
+    min-height: 100vh;
+    padding-bottom: 80px;
+}
+
+/* HEADER */
+.header {
+    padding: 22px 20px;
+    background: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.header small {
+    color: #64748b;
+}
+
+.header h2 {
+    margin-top: 4px;
+}
+
+.profile-circle {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background: #dbeafe;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #2563eb;
+    font-weight: bold;
+}
+
+/* CONTENT */
+.content {
+    padding: 18px;
+}
+
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+}
+
+/* CARDS */
+.card {
+    background: white;
+    border-radius: 18px;
+    padding: 18px;
+    margin-bottom: 15px;
+    box-shadow: 0 5px 20px rgba(37, 99, 235, .07);
+}
+
+.card h3 {
+    margin-bottom: 8px;
+}
+
+.card p {
+    color: #64748b;
+    font-size: 14px;
+}
+
+/* ATTENDANCE */
+.attendance-card {
+    background: linear-gradient(135deg, #2563eb, #4f46e5);
+    color: white;
+}
+
+.attendance-card p {
+    color: #dbeafe;
+}
+
+.attendance-number {
+    font-size: 35px;
+    font-weight: bold;
+    margin: 10px 0;
+}
+
+/* QUICK SERVICES */
+.section-title {
+    display: flex;
+    justify-content: space-between;
+    margin: 20px 0 12px;
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+
+.service {
+    background: white;
+    padding: 13px 5px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,.04);
+}
+
+.service-icon {
+    font-size: 23px;
+    margin-bottom: 6px;
+}
+
+.service span {
+    display: block;
+    font-size: 11px;
+}
+
+/* TIMETABLE */
+.time-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 0;
+    border-bottom: 1px solid #eef2f7;
+}
+
+.time-row:last-child {
+    border-bottom: none;
+}
+
+.time {
+    color: #2563eb;
+    font-weight: bold;
+}
+
+/* NOTIFICATIONS */
+.notification {
+    display: flex;
+    gap: 12px;
+    padding: 15px 0;
+    border-bottom: 1px solid #eef2f7;
+}
+
+.notification-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: #dbeafe;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.notification small {
+    color: #94a3b8;
+}
+
+/* PROFILE */
+.profile-card {
+    text-align: center;
+}
+
+.big-profile {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    margin: auto auto 15px;
+    background: #dbeafe;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 30px;
+    color: #2563eb;
+}
+
+.info-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 13px 0;
+    border-bottom: 1px solid #eef2f7;
+}
+
+.info-row span:first-child {
+    color: #64748b;
+}
+
+/* SMART FEATURES */
+.smart-card {
+    background: linear-gradient(135deg, #eff6ff, #eef2ff);
+    border: 1px solid #dbeafe;
+}
+
+.action-btn {
+    margin-top: 12px;
+    padding: 10px 18px;
+    border-radius: 10px;
+    background: #2563eb;
+    color: white;
+}
+
+/* CHATBOT */
+.chat-box {
+    height: 300px;
+    background: white;
+    border-radius: 18px;
+    padding: 15px;
+    overflow-y: auto;
+}
+
+.message {
+    padding: 10px 13px;
+    border-radius: 14px;
+    margin-bottom: 10px;
+    max-width: 80%;
+    font-size: 14px;
+}
+
+.bot {
+    background: #eef2ff;
+}
+
+.user {
+    background: #2563eb;
+    color: white;
+    margin-left: auto;
+}
+
+.chat-input {
+    display: flex;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.chat-input input {
+    flex: 1;
+    padding: 12px;
+    border: 1px solid #dbe4f0;
+    border-radius: 12px;
+}
+
+.chat-input button {
+    background: #2563eb;
+    color: white;
+    padding: 12px 16px;
+    border-radius: 12px;
+}
+
+/* MAP */
+.map {
+    height: 330px;
+    background: #dbeafe;
+    border-radius: 18px;
+    position: relative;
+    overflow: hidden;
+}
+
+.map-road {
+    position: absolute;
+    background: white;
+    height: 25px;
+    width: 100%;
+    top: 145px;
+}
+
+.location {
+    position: absolute;
+    background: #2563eb;
+    color: white;
+    padding: 8px 10px;
+    border-radius: 10px;
+    font-size: 11px;
+}
+
+.loc1 { top: 30px; left: 30px; }
+.loc2 { top: 70px; right: 30px; }
+.loc3 { bottom: 60px; left: 40px; }
+.loc4 { bottom: 30px; right: 40px; }
+.loc5 { top: 135px; left: 170px; }
+
+/* BUS */
+.bus-status {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.bus-icon {
+    font-size: 35px;
+}
+
+/* COMPLAINT */
+textarea {
+    width: 100%;
+    height: 120px;
+    padding: 12px;
+    border: 1px solid #dbe4f0;
+    border-radius: 12px;
+    resize: none;
+    margin-bottom: 12px;
+}
+
+/* BOTTOM NAV */
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    max-width: 430px;
+    background: white;
+    display: flex;
+    justify-content: space-around;
+    padding: 10px 5px;
+    border-top: 1px solid #e5e7eb;
+    z-index: 10;
+}
+
+.nav-item {
+    text-align: center;
+    color: #94a3b8;
+    font-size: 11px;
+    background: none;
+}
+
+.nav-item.active {
+    color: #2563eb;
+}
+
+.nav-icon {
+    display: block;
+    font-size: 20px;
+    margin-bottom: 3px;
+}
+
+/* RESPONSIVE */
+@media (min-width: 600px) {
+    .app {
+        box-shadow: 0 0 40px rgba(0,0,0,.1);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<!-- SPLASH -->
+<section id="splash">
+    <div class="splash-content">
+        <div class="logo">SC</div>
+        <h1>SmartCampus</h1>
+        <p>SINCET</p>
+        <p>Sir Isaac Newton College of Engineering<br>
+        and Technology</p>
+        <button class="start-btn" onclick="showLogin()">Get Started</button>
+    </div>
+</section>
+
+<!-- LOGIN -->
+<section id="login">
+    <div class="login-box">
+        <div class="logo">SC</div>
+        <h1>Welcome Back 👋</h1>
+        <p>Login to access your Smart Campus</p>
+
+        <input class="input" id="regNo" placeholder="Register Number">
+        <input class="input" type="password" placeholder="Password / PIN">
+
+        <div class="forgot">Forgot Password?</div>
+
+        <button class="login-btn" onclick="login()">Login</button>
+    </div>
+</section>
+
+<!-- MAIN APP -->
+<section id="mainApp">
+
+<header class="header">
+    <div>
+        <small>Welcome back</small>
+        <h2>Shali Kenita 👋</h2>
+    </div>
+    <div class="profile-circle">SK</div>
+</header>
+
+<main class="content">
+
+<!-- HOME -->
+<div class="page active" id="home">
+
+    <div class="card attendance-card">
+        <p>Overall Attendance</p>
+        <div class="attendance-number">87%</div>
+        <p>Good attendance! Keep it up.</p>
+    </div>
+
+    <div class="section-title">
+        <h3>Quick Services</h3>
+    </div>
+
+    <div class="services-grid">
+        <div class="service" onclick="openPage('academic')">
+            <div class="service-icon">📊</div>
+            <span>Attendance</span>
+        </div>
+
+        <div class="service" onclick="openPage('academic')">
+            <div class="service-icon">📚</div>
+            <span>Academic</span>
+        </div>
+
+        <div class="service" onclick="openPage('bus')">
+            <div class="service-icon">🚌</div>
+            <span>Bus</span>
+        </div>
+
+        <div class="service" onclick="openPage('map')">
+            <div class="service-icon">🗺️</div>
+            <span>Map</span>
+        </div>
+    </div>
+
+    <div class="section-title">
+        <h3>Today's Timetable</h3>
+    </div>
+
+    <div class="card">
+        <div class="time-row">
+            <span>09:00 AM - C Programming</span>
+            <span class="time">Room 204</span>
+        </div>
+        <div class="time-row">
+            <span>10:00 AM - Mathematics</span>
+            <span class="time">Room 105</span>
+        </div>
+        <div class="time-row">
+            <span>11:30 AM - Physics</span>
+            <span class="time">Lab 1</span>
+        </div>
+    </div>
+
+    <div class="section-title">
+        <h3>Smart Features</h3>
+    </div>
+
+    <div class="card smart-card">
+        <h3>🤖 Campus AI Assistant</h3>
+        <p>Ask anything about your campus, timetable, exams and services.</p>
+        <button class="action-btn" onclick="openPage('chatbot')">
+            Ask AI
+        </button>
+    </div>
+
+    <div class="card smart-card">
+        <h3>🚌 Smart Bus Tracking</h3>
+        <p>Track your college bus and check estimated arrival time.</p>
+        <button class="action-btn" onclick="openPage('bus')">
+            Track Bus
+        </button>
+    </div>
+
+</div>
+
+
+<!-- ACADEMIC -->
+<div class="page" id="academic">
+
+    <h2>Academic</h2>
+    <p style="color:#64748b;margin:8px 0 18px;">
+        Your academic information
+    </p>
+
+    <div class="card">
+        <h3>📊 Attendance</h3>
+        <div class="attendance-number" style="color:#2563eb;">87%</div>
+        <p>Present: 87 | Absent: 13</p>
+    </div>
+
+    <div class="card">
+        <h3>📝 Internal Marks</h3>
+
+        <div class="time-row">
+            <span>C Programming</span>
+            <b>42/50</b>
+        </div>
+
+        <div class="time-row">
+            <span>Mathematics</span>
+            <b>44/50</b>
+        </div>
+
+        <div class="time-row">
+            <span>Physics</span>
+            <b>40/50</b>
+        </div>
+    </div>
+
+    <div class="card">
+        <h3>📅 Examination</h3>
+        <p>Internal Assessment - September 10, 2026</p>
+        <button class="action-btn">View Schedule</button>
+    </div>
+
+    <div class="card">
+        <h3>📚 Assignments</h3>
+        <p>AI Fundamentals - Due August 25</p>
+        <p style="margin-top:8px;">Web Design - Due August 28</p>
+    </div>
+
+</div>
+
+
+<!-- SERVICES -->
+<div class="page" id="services">
+
+    <h2>Campus Services</h2>
+    <p style="color:#64748b;margin:8px 0 18px;">
+        Everything you need on campus
+    </p>
+
+    <div class="services-grid">
+
+        <div class="service">
+            <div class="service-icon">📚</div>
+            <span>Library</span>
+        </div>
+
+        <div class="service" onclick="openPage('bus')">
+            <div class="service-icon">🚌</div>
+            <span>Transport</span>
+        </div>
+
+        <div class="service" onclick="openPage('map')">
+            <div class="service-icon">🗺️</div>
+            <span>Campus Map</span>
+        </div>
+
+        <div class="service">
+            <div class="service-icon">🍴</div>
+            <span>Canteen</span>
+        </div>
+
+        <div class="service">
+            <div class="service-icon">🏠</div>
+            <span>Hostel</span>
+        </div>
+
+        <div class="service">
+            <div class="service-icon">🏫</div>
+            <span>Facilities</span>
+        </div>
+
+        <div class="service" onclick="openPage('complaint')">
+            <div class="service-icon">📝</div>
+            <span>Complaint</span>
+        </div>
+
+        <div class="service" onclick="openPage('help')">
+            <div class="service-icon">🚨</div>
+            <span>Emergency</span>
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- NOTIFICATIONS -->
+<div class="page" id="notifications">
+
+    <h2>Notifications</h2>
+
+    <div class="card">
+
+        <div class="notification">
+            <div class="notification-icon">📢</div>
+            <div>
+                <b>College Announcement</b>
+                <p>Skill Development activity scheduled tomorrow.</p>
+                <small>10 min ago</small>
+            </div>
+        </div>
+
+        <div class="notification">
+            <div class="notification-icon">🎓</div>
+            <div>
+                <b>Placement Update</b>
+                <p>New placement opportunity available.</p>
+                <small>2 hours ago</small>
+            </div>
+        </div>
+
+        <div class="notification">
+            <div class="notification-icon">📅</div>
+            <div>
+                <b>Exam Notification</b>
+                <p>Internal examination schedule published.</p>
+                <small>Yesterday</small>
+            </div>
+        </div>
+
+        <div class="notification">
+            <div class="notification-icon">🎉</div>
+            <div>
+                <b>Campus Event</b>
+                <p>Technical symposium registration is open.</p>
+                <small>Yesterday</small>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- PROFILE -->
+<div class="page" id="profile">
+
+    <h2>Student Profile</h2>
+
+    <div class="card profile-card">
+
+        <div class="big-profile">SK</div>
+
+        <h2>Shali Kenita</h2>
+        <p>B.Tech Information Technology</p>
+
+    </div>
+
+    <div class="card">
+
+        <div class="info-row">
+            <span>Register Number</span>
+            <b>23IT001</b>
+        </div>
+
+        <div class="info-row">
+            <span>Department</span>
+            <b>Information Technology</b>
+        </div>
+
+        <div class="info-row">
+            <span>Year</span>
+            <b>1st Year</b>
+        </div>
+
+        <div class="info-row">
+            <span>Email</span>
+            <b>student@sincet.ac.in</b>
+        </div>
+
+    </div>
+
+    <button class="login-btn">Edit Profile</button>
+
+</div>
+
+
+<!-- CHATBOT -->
+<div class="page" id="chatbot">
+
+    <h2>🤖 Campus AI Assistant</h2>
+    <p style="color:#64748b;margin:8px 0 18px;">
+        Your smart campus assistant
+    </p>
+
+    <div class="chat-box" id="chatBox">
+
+        <div class="message bot">
+            Hi! 👋 I'm your Campus AI Assistant. How can I help you?
+        </div>
+
+        <div class="message bot">
+            You can ask about timetable, exams, library, bus or campus services.
+        </div>
+
+    </div>
+
+    <div class="chat-input">
+        <input id="chatInput" placeholder="Ask something...">
+        <button onclick="sendMessage()">Send</button>
+    </div>
+
+</div>
+
+
+<!-- BUS -->
+<div class="page" id="bus">
+
+    <h2>🚌 Smart Bus Tracking</h2>
+
+    <div class="card">
+
+        <div class="bus-status">
+            <div class="bus-icon">🚌</div>
+
+            <div>
+                <h3>Bus TN 51 AB 1234</h3>
+                <p>Route: Nagapattinam → College</p>
+            </div>
+        </div>
+
+        <hr style="margin:15px 0;border:none;border-top:1px solid #eee;">
+
+        <h3>Estimated Arrival</h3>
+        <div class="attendance-number" style="color:#2563eb;">
+            12 min
+        </div>
+
+        <p>Current location: Main Road</p>
+
+        <button class="action-btn">
+            📍 Track Live Location
+        </button>
+
+    </div>
+
+    <div class="card">
+
+        <h3>Route Stops</h3>
+
+        <div class="time-row">
+            <span>📍 Nagapattinam</span>
+            <b>08:00 AM</b>
+        </div>
+
+        <div class="time-row">
+            <span>📍 Pappakovil</span>
+            <b>08:25 AM</b>
+        </div>
+
+        <div class="time-row">
+            <span>📍 College</span>
+            <b>08:40 AM</b>
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- MAP -->
+<div class="page" id="map">
+
+    <h2>🗺️ Smart Campus Map</h2>
+
+    <div class="card">
+
+        <input class="input" placeholder="Search campus location...">
+
+        <div class="map">
+
+            <div class="map-road"></div>
+
+            <div class="location loc1">Main Gate</div>
+            <div class="location loc2">Library</div>
+            <div class="location loc3">Canteen</div>
+            <div class="location loc4">Hostel</div>
+            <div class="location loc5">Academic Block</div>
+
+        </div>
+
+        <button class="action-btn">
+            📍 Navigate Me
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- COMPLAINT -->
+<div class="page" id="complaint">
+
+    <h2>📝 Complaint / Feedback</h2>
+
+    <div class="card">
+
+        <select class="input">
+            <option>Select Category</option>
+            <option>Academic</option>
+            <option>Transport</option>
+            <option>Hostel</option>
+            <option>Campus Facility</option>
+            <option>Technical</option>
+        </select>
+
+        <textarea placeholder="Describe your complaint..."></textarea>
+
+        <button class="login-btn" onclick="submitComplaint()">
+            Submit Complaint
+        </button>
+
+    </div>
+
+    <div class="card">
+        <h3>Complaint Status</h3>
+        <p>Complaint #SC1024</p>
+        <p style="color:#2563eb;margin-top:8px;">
+            ● In Progress
+        </p>
+    </div>
+
+</div>
+
+
+<!-- HELP -->
+<div class="page" id="help">
+
+    <h2>🚨 Help & Emergency</h2>
+
+    <div class="card">
+        <h3>🚨 Emergency Contact</h3>
+        <p>Contact campus emergency support immediately.</p>
+        <button class="action-btn">Call Emergency</button>
+    </div>
+
+    <div class="card">
+        <h3>🛡️ Campus Security</h3>
+        <p>Contact security for immediate assistance.</p>
+        <button class="action-btn">Contact Security</button>
+    </div>
+
+    <div class="card">
+        <h3>🏢 College Office</h3>
+        <p>Get administrative support.</p>
+        <button class="action-btn">Contact Office</button>
+    </div>
+
+    <div class="card">
+        <h3>💻 Technical Support</h3>
+        <p>Report technical issues with the application.</p>
+        <button class="action-btn">Get Support</button>
+    </div>
+
+    <div class="card">
+        <h3>❓ FAQ</h3>
+        <p>Find answers to common questions.</p>
+    </div>
+
+</div>
+
+</main>
+
+
+<!-- BOTTOM NAV -->
+<nav class="bottom-nav">
+
+    <button class="nav-item active" onclick="openPage('home', this)">
+        <span class="nav-icon">🏠</span>
+        Home
+    </button>
+
+    <button class="nav-item" onclick="openPage('academic', this)">
+        <span class="nav-icon">📚</span>
+        Academic
+    </button>
+
+    <button class="nav-item" onclick="openPage('services', this)">
+        <span class="nav-icon">🏫</span>
+        Services
+    </button>
+
+    <button class="nav-item" onclick="openPage('notifications', this)">
+        <span class="nav-icon">🔔</span>
+        Alerts
+    </button>
+
+    <button class="nav-item" onclick="openPage('profile', this)">
+        <span class="nav-icon">👤</span>
+        Profile
+    </button>
+
+</nav>
+
+</section>
+
+</div>
+
+
+<script>
+
+/* SPLASH → LOGIN */
+
+function showLogin() {
+
+    document.getElementById("splash").style.display = "none";
+
+    document.getElementById("login").style.display = "flex";
+}
+
+
+/* LOGIN → MAIN APP */
+
+function login() {
+
+    let reg = document.getElementById("regNo").value;
+
+    if (reg.trim() === "") {
+        alert("Please enter your Register Number");
+        return;
+    }
+
+    document.getElementById("login").style.display = "none";
+
+    document.getElementById("mainApp").style.display = "block";
+}
+
+
+/* PAGE NAVIGATION */
+
+function openPage(page, button) {
+
+    document.querySelectorAll(".page").forEach(function(p) {
+        p.classList.remove("active");
+    });
+
+    document.getElementById(page).classList.add("active");
+
+    document.querySelectorAll(".nav-item").forEach(function(item) {
+        item.classList.remove("active");
+    });
+
+    if (button) {
+        button.classList.add("active");
+    }
+}
+
+
+/* CHATBOT */
+
+function sendMessage() {
+
+    let input = document.getElementById("chatInput");
+    let text = input.value.trim();
+
+    if (text === "") return;
+
+    let chat = document.getElementById("chatBox");
+
+    chat.innerHTML += `
+        <div class="message user">
+            ${text}
+        </div>
+    `;
+
+    let reply = "I can help you with campus information, timetable, exams, library, bus tracking and college services.";
+
+    let lower = text.toLowerCase();
+
+    if (lower.includes("timetable")) {
+        reply = "Today's first class is C Programming at 9:00 AM in Room 204.";
+    }
+
+    else if (lower.includes("exam")) {
+        reply = "The next internal assessment is scheduled for September 10, 2026.";
+    }
+
+    else if (lower.includes("library")) {
+        reply = "The library is located near the Academic Block. You can use the Campus Map for navigation.";
+    }
+
+    else if (lower.includes("bus")) {
+        reply = "Your college bus is currently on Main Road and is expected to arrive in about 12 minutes.";
+    }
+
+    chat.innerHTML += `
+        <div class="message bot">
+            ${reply}
+        </div>
+    `;
+
+    input.value = "";
+
+    chat.scrollTop = chat.scrollHeight;
+}
+
+
+/* COMPLAINT */
+
+function submitComplaint() {
+
+    alert("Complaint submitted successfully! Complaint ID: SC1025");
+
+}
+
+</script>
+<link rel="stylesheet" href="style.css">
+<script src="script.js"></script>
+</body>
+</html>
